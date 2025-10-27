@@ -27,3 +27,15 @@ jobs:
 
       - name: Build Angular app
         run: npm run build
+  deploy:
+    needs: build-and-test  # waits for build to finish
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run deploy
