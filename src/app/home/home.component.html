@@ -1,0 +1,43 @@
+<div class="home">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8 col-12">
+        <h2 class="mt-5">Food</h2>
+        <div class="row">
+          @for (food of foodArray; track $index){
+            <div class="col-md-4 col-12 mb-5">
+              <div class="card">
+                <div class="card-img">
+                  <img [src]='food.img' alt="food-img" class="img-fluid" >
+                </div>
+                <div class="card-body">
+                  <p class="food-name">
+                    {{food.name}}
+                  </p>
+                  <h5>
+                    {{food.dsc}}
+                  </h5>
+                  <p class="food-price">
+                  ${{food.price}}
+                  </p>
+                </div>
+              </div>
+            </div>
+      
+          }
+  
+        </div>
+      </div>
+      <div class="col-md-4 col-12">
+        <div class="cart">
+          <h2 class="title">Your Cart </h2>
+          <div class="d-flex flex-column align-items-center">
+            <img src="./empty-cart.svg" alt="empty-cart" class="img-fluid">
+            <p class="sub-title">Your added items will appear here</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
